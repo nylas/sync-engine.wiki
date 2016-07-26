@@ -1,5 +1,7 @@
 _WIP_
 
+This will run sync-engine under systemd-nspawn. I'm using Fedora 24
+
 ```
 #Setup ubuntu tree:
 debootstrap --arch=amd64 precise ./ubuntu
@@ -7,12 +9,20 @@ debootstrap --arch=amd64 precise ./ubuntu
 #Clone sync engine
 git clone https://github.com/nylas/sync-engine.git ubuntu/sync-engine
 
+#Setup resolv.conf:
+rm ./ubuntu/etc/resolv.conf
+echo nameserver 8.8.8.8 > ./ubuntu/etc/resolv.conf
+
+#Fix repo source:
+echo "deb http://ca.archive.ubuntu.com/ubuntu precise main restricted universe multiverse" >> ./ubuntu/etc/apt/sources.list
+#or repo with updates
+echo "deb http://ca.archive.ubuntu.com/ubuntu precise-updates main restricted
+deb http://ca.archive.ubuntu.com/ubuntu precise main restricted universe multiverse
+deb http://security.ubuntu.com/ubuntu precise-security main restricted
+deb http://security.ubuntu.com/ubuntu precise-security universe multiverse" > ./ubuntu/etc/apt/sources.list
+
 #Spawn OS:
 systemd-nspawn -D ./ubuntu/
-
-#Setup resolv.conf:
-rm /etc/resolv.conf
-echo nameserver 8.8.8.8 > /etc/resolv.conf
 
 #Run setup.sh
 cd /sync-engine
