@@ -31,5 +31,5 @@ apt-get install mysql-server
 
 #Run setup.sh
 cd /sync-engine
-./setup.sh
+SUDO_UID=0 SUDO_GID=0 ./setup.sh
 ```
