@@ -22,6 +22,13 @@ deb http://security.ubuntu.com/ubuntu precise-security universe multiverse" > ./
 #Spawn OS:
 systemd-nspawn -D ./ubuntu/
 
+#install mysql
+rm -f /usr/bin/chage /usr/bin/chfn
+ln -s /bin/true /usr/bin/chage
+ln -s /bin/true /usr/bin/chfn
+apt-get update
+apt-get install mysql-server
+
 #Run setup.sh
 cd /sync-engine
 ./setup.sh
