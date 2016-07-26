@@ -14,8 +14,6 @@ rm ./ubuntu/etc/resolv.conf
 echo nameserver 8.8.8.8 > ./ubuntu/etc/resolv.conf
 
 #Fix repo source:
-echo "deb http://ca.archive.ubuntu.com/ubuntu precise main restricted universe multiverse" >> ./ubuntu/etc/apt/sources.list
-#or repo with updates
 echo "deb http://ca.archive.ubuntu.com/ubuntu precise-updates main restricted
 deb http://ca.archive.ubuntu.com/ubuntu precise main restricted universe multiverse
 deb http://security.ubuntu.com/ubuntu precise-security main restricted
