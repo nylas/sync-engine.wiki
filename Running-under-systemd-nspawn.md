@@ -23,6 +23,7 @@ deb http://security.ubuntu.com/ubuntu precise-security universe multiverse" > ./
 systemd-nspawn -D ./ubuntu/
 
 #fix old selinux lib
+apt-get install wget
 wget http://mirrors.kernel.org/ubuntu/pool/main/libs/libselinux/libselinux1_2.2.2-1_amd64.deb && dpkg -i libselinux1_2.2.2-1_amd64.deb && rm -f libselinux1_2.2.2-1_amd64.deb
 
 #update repo
@@ -33,5 +34,5 @@ apt-get update
 
 #Run setup.sh
 cd /sync-engine
-SUDO_UID=0 SUDO_GID=0 ./setup.sh
+./setup.sh
 ```
