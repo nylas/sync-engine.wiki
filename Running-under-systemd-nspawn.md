@@ -22,10 +22,13 @@ deb http://security.ubuntu.com/ubuntu precise-security universe multiverse" > ./
 #Spawn OS:
 systemd-nspawn -D ./ubuntu/
 
+#fix old selinux lib
+wget http://mirrors.kernel.org/ubuntu/pool/main/libs/libselinux/libselinux1_2.2.2-1_amd64.deb && dpkg -i libselinux1_2.2.2-1_amd64.deb && rm -f libselinux1_2.2.2-1_amd64.deb
+
 #update repo
-rm -f /usr/bin/chage /usr/bin/chfn
-ln -s /bin/true /usr/bin/chage
-ln -s /bin/true /usr/bin/chfn
+#rm -f /usr/bin/chage /usr/bin/chfn
+#ln -s /bin/true /usr/bin/chage
+#ln -s /bin/true /usr/bin/chfn
 apt-get update
 
 #Run setup.sh
